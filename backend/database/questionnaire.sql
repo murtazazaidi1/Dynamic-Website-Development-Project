@@ -5,6 +5,10 @@
 -- Select the correct database in phpMyAdmin.
 
 START TRANSACTION;
+-- Default company for freely registered users
+INSERT INTO `company` (`cid`, `name`)
+VALUES ('PUBLIC', 'Public Users')
+ON DUPLICATE KEY UPDATE cid = cid;
 
 INSERT INTO `questionnaire` (`qid`, `predecessor`, `description`, `root`, `active`) VALUES (1001, NULL, 'LAB UAS Student Feedback Questionnaire', NULL, 1);
 INSERT INTO `qpage` (`pid`, `ptitle`, `pseqnum`, `qid`, `pgeneralinline`, `pgeneralfile`, `pscope`) VALUES (1001101, 'Teaching and Learning', 1, 1001, '', '', 'ALL');
