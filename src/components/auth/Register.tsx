@@ -1,4 +1,4 @@
-import React, {useState, FormEvent} from "react";
+import React, {useState, SubmitEvent} from "react";
 import{Box, Container, Paper, TextField, Button, Typography, Alert, CircularProgress} from "@mui/material";
 import{register, RegisterRequest, AuthError} from "../../services/authService.ts";
 
@@ -12,7 +12,9 @@ const Register: React.FC = () => {
     const [successData, setSuccessData] = useState<{username: string} | null>(null);
 
     //handlers for the forms when user fills them out
-    const handleSubmit = async (e: React.FormEvent) => {
+    //CHECK im getting contradicting info online on which to use between React.FormEvent and React.SubmitEvent
+    //the former is deprecated since v19.2.10 so if the SubmitEvent doesnt work change it back to FormEvent
+    const handleSubmit = async (e: React.SubmitEvent) => {
         e.preventDefault();//this prevents the page from refreshing on submitting form
         if (!username.trim() || !password.trim()) {
             setError('username and password are required');
