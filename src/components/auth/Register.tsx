@@ -115,5 +115,7 @@ const Register: React.FC = () => {
                 </Paper>
             </Box>
         </Container>
-    )
-}
+    );
+};
+
+export default Register;
