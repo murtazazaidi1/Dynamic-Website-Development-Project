@@ -42,17 +42,17 @@ export class AuthError extends Error{
     }
 }
 //made the url a variable so no need to type it everytime for backend calls
-const API_BASE_URL = 'http://localhost/backend/api';
+const API_BASE_URL = '/api';
 
 async function handleApiResponse<T>(response: Response): Promise<T> {
-    if (!response.ok){
-        throw new AuthError(`HTTP error: ${response.status}`);
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+        throw new AuthError(
+            data.message || `HTTP error: ${response.status}`
+        );
     }
 
-    const data = await response.json();
-    if (!data.success){
-        throw new AuthError(data.message || 'Request failed');
-    }
     return data as T;
 }
 

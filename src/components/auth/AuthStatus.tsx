@@ -1,62 +1,73 @@
-import React, { useState, useEffect } from "react";
-import { Box, Typography, Button, CircularProgress, Alert} from "@mui/material";
-import { checkSession, logout} from "../../services/authService.ts";
-import type {AuthError} from "../../services/authService.ts";
+import React, { useState } from "react";
+import {
+    Box,
+    Typography,
+    Button,
+    CircularProgress,
+    Alert
+} from "@mui/material";
 
-const AuthStatus: React.FC = () => {
-    //state management of objects/variables to track
-    const [authenticated, setAuthenticated] = useState<boolean>(false);
-    const [ username, setUsername] = useState<string>('');
-    const [loading, setLoading] = useState<boolean>(true);
+import { logout, AuthError } from "../../services/authService";
+
+interface AuthStatusProps {
+    authenticated: boolean;
+    username: string;
+    loading: boolean;
+    onLogout: () => void;
+}
+
+const AuthStatus: React.FC<AuthStatusProps> = ({
+    authenticated,
+    username,
+    loading,
+    onLogout
+}) => {
+
+    // State management for logout and errors
     const [error, setError] = useState<string>('');
+    const [loggingOut, setLoggingOut] = useState<boolean>(false);
 
-    //session checker to verifiy if the user is still authenticated when any components load
-    useEffect(() => {
-        const checkAuthStatus = async () => {
-            try {
-                const response = await checkSession();
-                setAuthenticated(response.authenticated);
-                if (response.username){
-                    setUsername(response.username);
-                }
-            } catch (err) {
-                if (err instanceof AuthError){
-                    setError(err.message);
-                } else {
-                    setError('Session status check failed');
-                }
-                setAuthenticated(false);
-            } finally {
-                setLoading(false);
-            }
-        };
-        checkAuthStatus();
-    }, []);
-
-    //handler for logging out
+    // Handler for logging out
     const handleLogout = async () => {
+        setError('');
+        setLoggingOut(true);
+
         try {
             await logout();
-            setAuthenticated(false);
-            setUsername('');
-            setError('');
-        } catch (err){
-            if (err instanceof AuthError){
+            onLogout();
+        } catch (err) {
+            if (err instanceof AuthError) {
                 setError(err.message);
             } else {
                 setError('Logout failed');
             }
+        } finally {
+            setLoggingOut(false);
         }
     };
 
-    //and as usual the render for this
+    // Render authentication status
     return (
-        <Box sx={{ p: 2, display: 'flex', alignItems: 'center', justifyContent: 'space-between', bgcolor: 'grey.100', borderRadius: 1 }}>
-            {/* WHY: Display loading state while checking session */}
+        <Box sx={{
+            p: 2,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            bgcolor: 'grey.100',
+            borderRadius: 1
+        }}>
+
+            {/* Display loading state while checking session */}
             {loading ? (
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+                <Box sx={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 2
+                }}>
                     <CircularProgress size={20} />
-                    <Typography variant="body2">Checking session...</Typography>
+                    <Typography variant="body2">
+                        Checking session...
+                    </Typography>
                 </Box>
             ) : (
                 <>
@@ -65,25 +76,28 @@ const AuthStatus: React.FC = () => {
                             {error}
                         </Alert>
                     )}
-                    {!error && (
-                        <Typography variant="body2">
-                            {authenticated ? (
-                                <>
-                                    Logged in as: <strong>{username}</strong>
-                                </>
-                            ) : (
-                                'Not logged in'
-                            )}
-                        </Typography>
-                    )}
-                    {authenticated && !error && (
+
+                    <Typography variant="body2">
+                        {authenticated ? (
+                            <>
+                                Logged in as: <strong>{username}</strong>
+                            </>
+                        ) : (
+                            'Not logged in'
+                        )}
+                    </Typography>
+
+                    {authenticated && (
                         <Button
                             variant="outlined"
                             size="small"
                             onClick={handleLogout}
+                            disabled={loggingOut}
                             sx={{ ml: 2 }}
                         >
-                            Logout
+                            {loggingOut
+                                ? <CircularProgress size={20} />
+                                : 'Logout'}
                         </Button>
                     )}
                 </>
