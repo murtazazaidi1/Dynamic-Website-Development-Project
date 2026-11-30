@@ -1,6 +1,7 @@
 import React, {useState, SubmitEvent} from "react";
 import{Box, Container, Paper, TextField, Button, Typography, Alert, CircularProgress} from "@mui/material";
-import{register, RegisterRequest, AuthError} from "../../services/authService.ts";
+import{register} from "../../services/authService.ts";
+import type { RegisterRequest, AuthError} from "../../services/authService.ts";
 
 //registering component for react
 const Register: React.FC = () => {

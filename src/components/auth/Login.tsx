@@ -1,6 +1,7 @@
 import React, { useState, SubmitEvent } from "react";
 import { Box, Container, Paper, TextField, Button, Typography, Alert, CircularProgress } from "@mui/material";
-import { login, LoginRequest, AuthError } from "../../services/authService";
+import { login } from "../../services/authService";
+import type { LoginRequest, AuthError} from "../../services/authService";
 
 const Login: React.FC = () => {
     //first we gotta do the state management
