@@ -49,5 +49,54 @@ const Login: React.FC = () => {
         if (error) setError('');
     }
     //and finally teh render fro the login part
+    return(
+        <Container maxWidth="sm">
+            <Box sx={{mt: 8, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+                <Paper elevation={3} sx={{p: 4, width: '100%'}}>
+                    <Typography component="h1" variant="h5" align="center" gutterBottom={true}>
+                        Login
+                    </Typography>
+                    {error && (
+                        <Alert severity="error" sx={{mb: 2 }}>
+                            {error}
+                        </Alert>
+                    )}
+                    {!successData && (
+                      <Box component="form" onSubmit={handleSubmit}>
+                          <TextField
+                              margin="normal"
+                              required={true}
+                              fullWidth={true}
+                              id="username"
+                              label="Username"
+                              name="username"
+                              value={username}
+                              onChange={handleUsernameChange}
+                              disabled={loading}
+                              helperText="Enter your username (with the added suffix)"/>
+                          <TextField
+                              margin="normal"
+                              required={true}
+                              fullWidth={true}
+                              name="password"
+                              label="Password"
+                              type="password"
+                              id="password"
+                              value={password}
+                              onChange={handlePasswordChange}
+                              disabled={loading}/>
+                          <Button type="submit" fullWidth={true} variant="contained" sx={{mt: 3, mb: 2}} disabled={loading}>
+                              {loading ? <CircularProgress size={25}/> : 'Login' }
+                          </Button>
+                          <Typography variant="body2" align="center">
+                              Dont have an account? Register here
+                          </Typography>
+                      </Box>
+                    )}
+                </Paper>
+            </Box>
+        </Container>
+    );
+};
 
-}
+export default Login;
