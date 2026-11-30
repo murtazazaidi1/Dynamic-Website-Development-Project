@@ -38,7 +38,7 @@ const Register: React.FC = () => {
             if (err instanceof AuthError){
                 setError(err.message);
             } else {
-                setError('Registration failed. Please try again')
+                setError('Registration failed. Please try again');
             }
         } finally {
             setLoading(false);

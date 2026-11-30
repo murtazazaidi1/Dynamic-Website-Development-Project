@@ -23,7 +23,7 @@ const AuthStatus: React.FC = () => {
                 if (err instanceof AuthError){
                     setError(err.message);
                 } else {
-                    setError('Session status check failed')
+                    setError('Session status check failed');
                 }
                 setAuthenticated(false);
             } finally {

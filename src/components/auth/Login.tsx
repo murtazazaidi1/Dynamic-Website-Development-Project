@@ -48,7 +48,7 @@ const Login: React.FC = () => {
     const handlePasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         setPassword(e.target.value);
         if (error) setError('');
-    }
+    };
     //and finally teh render fro the login part
     return(
         <Container maxWidth="sm">

@@ -42,7 +42,7 @@ export class AuthError extends Error{
     }
 }
 //made the url a variable so no need to type it everytime for backend calls
-const API_BASE_URL = 'http://localhost/backend/api'
+const API_BASE_URL = 'http://localhost/backend/api';
 
 async function handleApiResponse<T>(response: Response): Promise<T> {
     if (!response.ok){
@@ -100,4 +100,4 @@ export async function checkSession(): Promise<SessionResponse> {
         credentials: 'include',
     });
     return handleApiResponse<SessionResponse>(response);
-}
+};
