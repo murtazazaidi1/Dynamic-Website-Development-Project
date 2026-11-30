@@ -50,5 +50,46 @@ const AuthStatus: React.FC = () => {
     };
 
     //and as usual the render for this
+    return (
+        <Box sx={{ p: 2, display: 'flex', alignItems: 'center', justifyContent: 'space-between', bgcolor: 'grey.100', borderRadius: 1 }}>
+            {/* WHY: Display loading state while checking session */}
+            {loading ? (
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+                    <CircularProgress size={20} />
+                    <Typography variant="body2">Checking session...</Typography>
+                </Box>
+            ) : (
+                <>
+                    {error && (
+                        <Alert severity="error" sx={{ mb: 0 }}>
+                            {error}
+                        </Alert>
+                    )}
+                    {!error && (
+                        <Typography variant="body2">
+                            {authenticated ? (
+                                <>
+                                    Logged in as: <strong>{username}</strong>
+                                </>
+                            ) : (
+                                'Not logged in'
+                            )}
+                        </Typography>
+                    )}
+                    {authenticated && !error && (
+                        <Button
+                            variant="outlined"
+                            size="small"
+                            onClick={handleLogout}
+                            sx={{ ml: 2 }}
+                        >
+                            Logout
+                        </Button>
+                    )}
+                </>
+            )}
+        </Box>
+    );
+};
 
-}
+export default AuthStatus;
