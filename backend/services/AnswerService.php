@@ -22,8 +22,13 @@ function saveAnswers(
 
     $db->beginTransaction();
 
-    try {
-        $iid = getInstanceId($db, $uid, $questionnaireId);
+try {
+    $stmt = $db->prepare(
+        "SELECT uid FROM user WHERE uid = :uid FOR UPDATE"
+    );
+    $stmt->execute(['uid' => $uid]);
+
+    $iid = getInstanceId($db, $uid, $questionnaireId);
 
         if ($iid === null) {
             $db->prepare(
