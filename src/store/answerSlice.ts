@@ -2,14 +2,17 @@ import { createAsyncThunk, createSlice, type PayloadAction } from "@reduxjs/tool
 import type { Questionnaire, Answers, QuestionnaireState } from "../types/questionnaire"
 import { fetchAnswers, postAnswers } from "../services/answerService"
 
-//from what i found online and learned from AI and all, the intial state has to be null as redux neeeds a starting state
+// Initial questionnaire state before configuration
+// and saved answers are loaded.
 const initialState: QuestionnaireState = {
     config: null,
     answers: {},
     currentPage: "",
     saveStatus: "idle",
     loadStatus: "idle",
-    error: null
+    error: null,
+    activeLoadRequestId: null,
+    activeSaveRequestId: null
 }
 
 type StateWithQuestionnaire = { questionnaire: QuestionnaireState }
@@ -54,34 +57,45 @@ export const loadAnswers = createAsyncThunk<Answers, void, { rejectValue: string
 const answerSlice = createSlice({
     name: "questionnaire",
     initialState,
+
     reducers: {
-        //loads the questionnaire as seen in the name
-            loadQuestionnaire: (state, action: PayloadAction<Questionnaire>) => {
-                state.config = action.payload
-                state.answers = {}
-                state.saveStatus = "idle"
-                state.loadStatus = "idle"
-                state.error = null
-            //this sets the current page as the first one
-            if(action.payload.pages.length > 0) {
-                state.currentPage = action.payload.pages[0].id
-            }
+        // Load the questionnaire and initialize its state
+        loadQuestionnaire: (state, action: PayloadAction<Questionnaire>) => {
+            state.config = action.payload
+            state.answers = {}
+            state.saveStatus = "idle"
+            state.loadStatus = "idle"
+            state.error = null
+            state.activeLoadRequestId = null
+            state.activeSaveRequestId = null
+            state.currentPage = action.payload.pages[0]?.id ?? ""
         },
-        //save the answers so we can use them later on
+
+        // Store an answer in Redux
         answerQuestion: (
             state,
-                action: PayloadAction<{ questionId: string; answer: Answers[string] }>
+            action: PayloadAction<{ questionId: string; answer: Answers[string] }>
         ) => {
             state.answers[action.payload.questionId] = action.payload.answer
         },
-        //multiple pages so we need this to naviate between them
+
+        // Navigate between questionnaire pages
         navigateToPage: (state, action: PayloadAction<string>) => {
             state.currentPage = action.payload
         },
-            clearAnswers: (state) => {
-        state.answers = {}
-    },
-        //resets the questionnaire if you wanna start from scratch
+
+        // Clear personal answers while keeping the questionnaire visible
+        clearAnswers: (state) => {
+            state.answers = {}
+            state.saveStatus = "idle"
+            state.loadStatus = "idle"
+            state.error = null
+            state.activeLoadRequestId = null
+            state.activeSaveRequestId = null
+            state.currentPage = state.config?.pages[0]?.id ?? ""
+        },
+
+        // Reset the entire questionnaire state
         resetQuestionnaire: (state) => {
             state.config = null
             state.answers = {}
@@ -89,37 +103,75 @@ const answerSlice = createSlice({
             state.saveStatus = "idle"
             state.loadStatus = "idle"
             state.error = null
+            state.activeLoadRequestId = null
+            state.activeSaveRequestId = null
         },
     },
+
     extraReducers: (builder) => {
         builder
-            .addCase(saveAnswers.pending, (state) => {
+
+            // Saving answers
+            .addCase(saveAnswers.pending, (state, action) => {
                 state.saveStatus = "loading"
                 state.error = null
+                state.activeSaveRequestId = action.meta.requestId
             })
-            .addCase(saveAnswers.fulfilled, (state) => {
+
+            .addCase(saveAnswers.fulfilled, (state, action) => {
+                if (state.activeSaveRequestId !== action.meta.requestId) {
+                    return
+                }
+
                 state.saveStatus = "success"
+                state.activeSaveRequestId = null
             })
+
             .addCase(saveAnswers.rejected, (state, action) => {
+                if (state.activeSaveRequestId !== action.meta.requestId) {
+                    return
+                }
+
                 state.saveStatus = "error"
                 state.error = action.payload ?? action.error.message ?? "Saving answers failed"
+                state.activeSaveRequestId = null
             })
-            .addCase(loadAnswers.pending, (state) => {
+
+            // Loading previously saved answers
+            .addCase(loadAnswers.pending, (state, action) => {
                 state.loadStatus = "loading"
                 state.error = null
+                state.activeLoadRequestId = action.meta.requestId
             })
+
             .addCase(loadAnswers.fulfilled, (state, action) => {
+                if (state.activeLoadRequestId !== action.meta.requestId) {
+                    return
+                }
+
                 state.loadStatus = "success"
                 state.answers = action.payload
+                state.activeLoadRequestId = null
             })
+
             .addCase(loadAnswers.rejected, (state, action) => {
+                if (state.activeLoadRequestId !== action.meta.requestId) {
+                    return
+                }
+
                 state.loadStatus = "error"
                 state.error = action.payload ?? action.error.message ?? "Loading answers failed"
+                state.activeLoadRequestId = null
             })
     },
 })
 
-export const { loadQuestionnaire, answerQuestion, navigateToPage, resetQuestionnaire, clearAnswers
+export const {
+    loadQuestionnaire,
+    answerQuestion,
+    navigateToPage,
+    resetQuestionnaire,
+    clearAnswers
 } = answerSlice.actions
 
 export default answerSlice.reducer

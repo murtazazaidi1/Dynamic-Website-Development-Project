@@ -95,6 +95,8 @@ export interface QuestionnaireState {
   saveStatus: RequestStatus;
   loadStatus: RequestStatus;
   error: string | null;
+  activeLoadRequestId: string | null;
+  activeSaveRequestId: string | null;
 }
 
 // Types used for displaying results
