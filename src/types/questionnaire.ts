@@ -85,11 +85,16 @@ export interface Answers {
   [questionId: string]: AnswerValue;
 }
 
+export type RequestStatus = "idle" | "loading" | "success" | "error";
+
 // Redux state
 export interface QuestionnaireState {
   config: Questionnaire | null;
   answers: Answers;
   currentPage: string;
+  saveStatus: RequestStatus;
+  loadStatus: RequestStatus;
+  error: string | null;
 }
 
 // Types used for displaying results
