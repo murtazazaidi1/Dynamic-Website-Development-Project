@@ -1,57 +1,65 @@
 # Online Questionnaire Tool
 
-This project was developed for the Dynamic Website Development course at LAB University of Applied Sciences.
+A dynamic questionnaire application developed using React, TypeScript, PHP and MySQL for the Dynamic Website Development course at LAB University of Applied Sciences.
 
-## How to Run the Project
+## Installation
 
-### 1. Install Dependencies
+### 1. Prerequisites
 
-Open the project folder in VS Code and run:
+- Node.js and npm
+- PHP
+- XAMPP (Apache and MySQL)
+- Git
+
+### 2. Clone the repository
+
+```bash
+git clone https://github.com/murtazazaidi1/Dynamic-Website-Development-Project.git
+cd Dynamic-Website-Development-Project
+```
+
+### 3. Install dependencies
 
 ```bash
 npm install
 ```
 
-### 2. Set Up the Database
+### 4. Set up the database
 
-1. Start MySQL using XAMPP.
-2. Open phpMyAdmin at http://localhost/phpmyadmin.
-3. Create a database.
-4. Import the teacher-provided `databasestruct.txt` SQL schema.
-5. Import `backend/database/questionnaire.sql`.
+- Start Apache and MySQL in XAMPP.
+- Open `http://localhost/phpmyadmin/`.
+- Create a database named `dynamic_project`.
+- Import the original database schema.
+- Import `backend/database/questionnaire.sql`.
 
-### 3. Configure Database Credentials
+### 5. Configure database credentials
 
-Create a file named `credentials.php` in the project root, outside the `backend` folder.
-
-Add the following code and update the values according to your MySQL setup:
+Create a file named `credentials.php` in the project root directory with the following content:
 
 ```php
 <?php
 
 return [
     'host' => 'localhost',
-    'dbname' => 'YOUR_DATABASE_NAME',
-    'username' => 'YOUR_DB_USERNAME',
-    'password' => 'YOUR_DB_PASSWORD'
+    'dbname' => 'dynamic_project',
+    'username' => 'root',
+    'password' => ''
 ];
 ```
 
-This file is ignored by Git and must remain outside `htdocs` during deployment.
+Adjust the credentials according to your local MySQL configuration.
 
-### 4. Start the PHP Backend
+### 6. Start the backend
+
+Run the following command from the project root:
 
 ```bash
 php -S localhost:8000 -t backend
 ```
 
-Test the API at:
+### 7. Start the frontend
 
-http://localhost:8000/api/questionnaire.php?id=1001
-
-### 5. Start the React Frontend
-
-Open another terminal and run:
+Open a separate terminal and run:
 
 ```bash
 npm run dev
@@ -59,24 +67,12 @@ npm run dev
 
 Open the application at:
 
-http://localhost:5173/
+`http://localhost:5173/`
 
-Both the PHP server and MySQL must be running.
-
-### 6. Build the Project (Optional)
+### 8. Production build
 
 ```bash
 npm run build
 ```
 
-## Sample Questionnaire
-
-The project includes a LAB UAS Student Feedback Questionnaire with ID `1001`.
-
-The questionnaire data is retrieved from MySQL through the PHP API.
-
----
-
-**Course:** Dynamic Website Development  
-**University:** LAB University of Applied Sciences  
-**Phase:** 3
+The production frontend files will be generated in the `dist/` directory.
