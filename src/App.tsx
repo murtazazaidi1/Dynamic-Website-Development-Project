@@ -131,10 +131,15 @@ function App() {
         <Box inert={showAuthDialog}>
           <QuestionnaireView key={`${questionnaire.id}-${viewVersion}`} questionnaire={questionnaire} />
         </Box>
-        <Dialog open={showAuthDialog} disableEscapeKeyDown fullWidth maxWidth="xs" aria-label="Questionnaire authentication">
-          <DialogContent sx={{ p: 4 }}>
+<Dialog
+  open={showAuthDialog}
+  onClose={() => {}}
+  fullWidth
+  maxWidth="xs"
+  aria-label="Questionnaire authentication"
+>          <DialogContent sx={{ p: 4 }}>
             {authLoading ? (
-              <Stack spacing={2} alignItems="center"><CircularProgress /><Typography>Checking your session...</Typography></Stack>
+              <Stack spacing={2} sx={{ alignItems: "center" }}><CircularProgress /><Typography>Checking your session...</Typography></Stack>
             ) : !authenticated ? (
               <>
                 {sessionError && <Alert severity="warning" sx={{ mb: 2 }}>{sessionError}</Alert>}
@@ -147,7 +152,7 @@ function App() {
                 <AuthStatus authenticated={authenticated} username={username} loading={false} onLogout={handleLogout} />
               </Stack>
             ) : (
-              <Stack spacing={2} alignItems="center"><CircularProgress /><Typography>Restoring your saved answers...</Typography></Stack>
+              <Stack spacing={2} sx={{ alignItems: "center" }}><CircularProgress /><Typography>Restoring your saved answers...</Typography></Stack>
             )}
           </DialogContent>
         </Dialog>

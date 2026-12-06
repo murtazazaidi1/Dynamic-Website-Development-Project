@@ -51,8 +51,12 @@ function Questionnaire({ questionnaire }: QuestionnaireProps) {
       <Box sx={{ mt: 3, opacity: busy ? 0.6 : 1 }} inert={busy}>
         {tabIndex < pages.length ? <QuestionnairePage page={pages[tabIndex]} questionnaire={questionnaire} /> : <FinalReport questionnaire={questionnaire} />}
       </Box>
-      <Stack direction="row" spacing={2} useFlexGap flexWrap="wrap" sx={{ mt: 3, mb: 3 }}>
-        <Button variant="outlined" disabled={tabIndex === 0 || busy} onClick={() => setTabIndex(tabIndex - 1)}>Previous</Button>
+      <Stack
+        direction="row"
+        spacing={2}
+        useFlexGap
+        sx={{ mt: 3, mb: 3, flexWrap: "wrap" }}
+>        <Button variant="outlined" disabled={tabIndex === 0 || busy} onClick={() => setTabIndex(tabIndex - 1)}>Previous</Button>
         <Button variant="contained" disabled={tabIndex === pages.length || busy} onClick={() => setTabIndex(tabIndex + 1)}>{tabIndex === pages.length - 1 ? "View Final Report" : "Next"}</Button>
         <Button variant="contained" color="success" disabled={busy || loadStatus === "error"} onClick={handleSave} startIcon={isSaving ? <CircularProgress size={18} color="inherit" /> : undefined}>{isSaving ? "Saving..." : "Save Answers"}</Button>
         <Button variant="outlined" color="error" disabled={busy || loadStatus === "error"} onClick={handleClear}>Clear Answers</Button>
